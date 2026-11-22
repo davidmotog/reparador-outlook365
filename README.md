@@ -37,6 +37,14 @@ Desde PowerShell, calcula el SHA-256 del ejecutable y compáralo con el valor de
 
 Ejecuta `.\Compilar.ps1` desde Windows PowerShell 5.1. Usa el compilador incluido en .NET Framework y genera `Reparador Outlook365.exe` en la misma carpeta.
 
+## Code signing policy
+
+El proyecto está preparado para solicitar la firma gratuita de [SignPath Foundation](https://signpath.org/). La aprobación del proyecto y la primera firma están pendientes. Las versiones actuales de GitHub se distribuyen sin firma.
+
+El mantenedor del código y responsable de revisar cambios y aprobar solicitudes de firma es [davidmotog](https://github.com/davidmotog). El [flujo de GitHub Actions](.github/workflows/firma.yml) compila desde el repositorio y comprueba la firma Authenticode, el sello de tiempo y el editor antes de generar el SHA-256 del ejecutable firmado.
+
+El diagnóstico y los respaldos se realizan en el equipo del usuario. El botón de ayuda abre la documentación de Microsoft en el navegador cuando el usuario pulsa el enlace.
+
 ## Licencia
 
 El código de este proyecto se distribuye con la [licencia MIT](LICENSE). Los componentes de terceros conservan sus respectivas licencias.
