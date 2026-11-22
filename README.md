@@ -4,6 +4,8 @@ Herramienta independiente para Windows que renueva la caché local de inicio de 
 
 **[Descargar Reparador Outlook365 para Windows](https://github.com/davidmotog/reparador-outlook365/releases/latest/download/Reparador-Outlook365.exe)** · [Ver la última versión](https://github.com/davidmotog/reparador-outlook365/releases/latest)
 
+Si Windows impide abrir el archivo, consulta [qué hacer si Windows 11 bloquea el ejecutable](#si-windows-11-bloquea-el-ejecutable).
+
 ## Reparar el inicio de sesión
 
 1. Abre el ejecutable desde la cuenta de Windows donde falla Outlook.
@@ -16,6 +18,14 @@ Para guardar la caché activa antes de aplicar cambios, cierra las aplicaciones 
 Para deshacer el cambio, cierra las aplicaciones, escoge un respaldo y pulsa **Restaurar respaldo**. Si Windows ya generó una caché nueva, la herramienta la conserva en otro respaldo. Las copias se quedan en el perfil local de Windows y contienen datos de inicio de sesión.
 
 Si persiste el fallo, el enlace de ayuda de la ventana abre las instrucciones de Microsoft sobre autenticación y el componente WAM. [Guía oficial de Microsoft](https://learn.microsoft.com/es-es/troubleshoot/microsoft-365/admin/authentication/automatic-authentication-fails)
+
+## Si Windows 11 bloquea el ejecutable
+
+La descarga de GitHub se distribuye sin firma digital. Si aparece **Control inteligente de aplicaciones**, Windows ha bloqueado el archivo antes de iniciar el programa. Este control se aplica a nivel de equipo y carece de excepciones para aplicaciones individuales. Puedes comprobar su estado en **Seguridad de Windows → Control de aplicaciones y navegador → Configuración de Control inteligente de aplicaciones**. [Preguntas frecuentes de Microsoft](https://support.microsoft.com/es-es/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
+
+Si aparece **Windows protegió su PC** o **Editor desconocido** en un aviso de **Microsoft Defender SmartScreen**, se trata de la comprobación de reputación del archivo y del editor. [Cómo funciona SmartScreen](https://learn.microsoft.com/es-es/windows/apps/package-and-deploy/smartscreen-reputation)
+
+Descarga el archivo desde los enlaces oficiales de este repositorio y [comprueba su SHA-256](#verificar-la-descarga). La suma comprueba la integridad del archivo. Para identificar al editor, Windows usa una firma de código de confianza. Si el aviso persiste, informa del mensaje exacto y de la versión de Windows. Si el equipo está administrado por una empresa, consulta con su equipo de TI. [Informar de un bloqueo en GitHub](https://github.com/davidmotog/reparador-outlook365/issues) · [Firma para Control inteligente de aplicaciones](https://learn.microsoft.com/es-es/windows/apps/develop/smart-app-control/code-signing-for-smart-app-control)
 
 ## Verificar la descarga
 
