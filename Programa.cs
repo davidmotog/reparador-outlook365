@@ -11,8 +11,8 @@ using System.Collections.Generic;
 [assembly: AssemblyTitle("Reparador Outlook365")]
 [assembly: AssemblyProduct("Reparador Outlook365")]
 [assembly: AssemblyDescription("Reparación local de la caché de inicio de sesión de Outlook")]
-[assembly: AssemblyVersion("1.2026.11.22")]
-[assembly: AssemblyFileVersion("1.2026.11.22")]
+[assembly: AssemblyVersion("1.2026.12.17")]
+[assembly: AssemblyFileVersion("1.2026.12.17")]
 
 internal static class Programa
 {
@@ -80,7 +80,7 @@ internal sealed class Ventana : Form
         cuerpo.Controls.Add(new Label { Text = Text, Font = new Font(Font.FontFamily, 19, FontStyle.Bold), AutoSize = true }, 0, 0);
         cuerpo.Controls.Add(new Label
         {
-            Text = "Inicio de sesión de Outlook · 1200 / 657rx / 80090016",
+            Text = "Inicio de sesión de Outlook · 1200 / 657rx / 80090016 / CAA50021",
             AutoSize = true,
             Margin = new Padding(3, 2, 3, 14)
         }, 0, 1);
@@ -97,7 +97,20 @@ internal sealed class Ventana : Form
         }, 0, 4);
         cuerpo.Controls.Add(copias, 0, 5);
         restaurar.Margin = new Padding(3, 5, 3, 12);
-        cuerpo.Controls.Add(restaurar, 0, 6);
+        var opciones = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Top, Margin = Padding.Empty };
+        var office = new Button { Text = "Error CAA50021…", AutoSize = true, Margin = restaurar.Margin };
+        opciones.Controls.Add(restaurar);
+        opciones.Controls.Add(office);
+        cuerpo.Controls.Add(opciones, 0, 6);
+        office.Click += delegate
+        {
+            Ejecutar(delegate
+            {
+                using (var dialogo = new AsistenteOffice(CredencialOffice.Listar, CredencialOffice.Quitar, ComprobarAplicaciones))
+                    dialogo.ShowDialog(this);
+            });
+        };
+        acciones.EnabledChanged += delegate { office.Enabled = acciones.Enabled; };
         cuerpo.Controls.Add(detalle, 0, 7);
         var soporte = new LinkLabel { Text = "Ayuda de Microsoft para problemas de autenticación", AutoSize = true, Margin = new Padding(3, 8, 3, 0) };
         cuerpo.Controls.Add(soporte, 0, 8);

@@ -19,6 +19,15 @@ Para deshacer el cambio, cierra las aplicaciones, escoge un respaldo y pulsa **R
 
 Si persiste el fallo, el enlace de ayuda de la ventana abre las instrucciones de Microsoft sobre autenticación y el componente WAM. [Guía oficial de Microsoft](https://learn.microsoft.com/es-es/troubleshoot/microsoft-365/admin/authentication/automatic-authentication-fails)
 
+## Error CAA50021 de Office
+
+1. Abre el programa en la sesión de Windows afectada, cierra Office y Teams y pulsa **Error CAA50021…**.
+2. Elige una credencial genérica de `MicrosoftOffice16`. Comprueba el usuario y el destino completos. Si reconoces la entrada afectada, pulsa **Quitar credencial** y confirma. Si no hay entradas o no sabes cuál corresponde, omite este paso.
+3. En el siguiente desplegable, indica si usas la misma cuenta para iniciar sesión en Windows. Solo si es una cuenta adicional se habilita **Abrir cuentas de Windows**. Revisa allí la conexión antes de desconectarla. Conserva la cuenta de inicio de sesión y consulta con TI si la conexión gestiona el equipo.
+4. Si hiciste cambios, guarda tu trabajo, reinicia Windows y vuelve a iniciar sesión en Office.
+
+La selección inicial está vacía. La herramienta comprueba de nuevo la entrada antes de quitarla. Los respaldos de caché no restauran credenciales del Administrador de credenciales. El asistente no desconecta cuentas ni reinicia el equipo automáticamente.
+
 ## Si Windows 11 bloquea el ejecutable
 
 La descarga de GitHub se distribuye sin firma digital. Si aparece **Control inteligente de aplicaciones**, Windows ha bloqueado el archivo antes de iniciar el programa. Este control se aplica a nivel de equipo y carece de excepciones para aplicaciones individuales. Puedes comprobar su estado en **Seguridad de Windows → Control de aplicaciones y navegador → Configuración de Control inteligente de aplicaciones**. [Preguntas frecuentes de Microsoft](https://support.microsoft.com/es-es/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
