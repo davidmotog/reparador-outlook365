@@ -1,5 +1,7 @@
 # Reparador Outlook365
 
+La esquina inferior derecha de la ventana principal muestra la versión del ejecutable que tienes abierto.
+
 Herramienta independiente para Windows que renueva la caché local de inicio de sesión cuando Outlook muestra el error **1200**, la etiqueta **657rx** o el código **80090016**. Conserva las carpetas originales en un respaldo que puedes restaurar.
 
 **[Descargar Reparador Outlook365 para Windows](https://github.com/davidmotog/reparador-outlook365/releases/latest/download/Reparador-Outlook365.exe)** · [Ver la última versión](https://github.com/davidmotog/reparador-outlook365/releases/latest)

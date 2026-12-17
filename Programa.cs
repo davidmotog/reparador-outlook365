@@ -13,6 +13,7 @@ using System.Collections.Generic;
 [assembly: AssemblyDescription("Reparación local de la caché de inicio de sesión de Outlook")]
 [assembly: AssemblyVersion("1.2026.12.17")]
 [assembly: AssemblyFileVersion("1.2026.12.17")]
+[assembly: AssemblyInformationalVersion("1.2026.12.17.2")]
 
 internal static class Programa
 {
@@ -113,7 +114,18 @@ internal sealed class Ventana : Form
         acciones.EnabledChanged += delegate { office.Enabled = acciones.Enabled; };
         cuerpo.Controls.Add(detalle, 0, 7);
         var soporte = new LinkLabel { Text = "Ayuda de Microsoft para problemas de autenticación", AutoSize = true, Margin = new Padding(3, 8, 3, 0) };
-        cuerpo.Controls.Add(soporte, 0, 8);
+        var pie = new TableLayoutPanel { ColumnCount = 2, RowCount = 1, Dock = DockStyle.Top, AutoSize = true, Margin = Padding.Empty };
+        pie.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        pie.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        pie.Controls.Add(soporte, 0, 0);
+        pie.Controls.Add(new Label
+        {
+            Text = "v" + Application.ProductVersion,
+            AccessibleName = "Versión " + Application.ProductVersion,
+            AutoSize = true, Anchor = AnchorStyles.Bottom | AnchorStyles.Right,
+            ForeColor = Color.FromArgb(78, 94, 112), Margin = new Padding(10, 8, 3, 0)
+        }, 1, 0);
+        cuerpo.Controls.Add(pie, 0, 8);
 
         diagnostico.Click += delegate { Ejecutar(Actualizar); };
         crearCopia.Click += async delegate { await CrearCopia(); };
